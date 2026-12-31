@@ -3,30 +3,30 @@
 class FoxeditorAgent < Formula
   desc "Remote development daemon for FoxEditor"
   homepage "https://github.com/foxterm/foxeditor-agent"
-  version "0.1.2"
+  version "0.1.3"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.2/foxeditor-agent-darwin-arm64.tar.gz"
-      sha256 "cd9c3b276413117aeb0e28460d9183ad059e1c65f8d1a88c5804090ee4b617b3"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.3/foxeditor-agent-darwin-arm64.tar.gz"
+      sha256 "6fd4e0650a1b31c8dc8d1c460f34d97615228f9aabab7386bf8a12d6da6376a0"
     end
 
     on_intel do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.2/foxeditor-agent-darwin-amd64.tar.gz"
-      sha256 "1e540a17f3a327dd4a3a1e1bb20e206bf57dc49d2086a1959851980369dc3c5b"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.3/foxeditor-agent-darwin-amd64.tar.gz"
+      sha256 "ced8f828a14c72ea40d3611960f176a460d65cd7d7761e4e5d023d39940ecdb8"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.2/foxeditor-agent-linux-amd64.tar.gz"
-      sha256 "39ff62f08f706fe24ecc21b7e574f1fdbb325a9a6ec8e376d9017ba96043073c"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.3/foxeditor-agent-linux-amd64.tar.gz"
+      sha256 "59e46f50c6f27909505e4789322ad48ca65d6327f97c8253b030dd96233a854d"
     end
 
     on_arm do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.2/foxeditor-agent-linux-arm64.tar.gz"
-      sha256 "b07fd3109c0d037fd9e1344c208aac5c8a1659ca9b79c886e9eb6a3e8c23d94f"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.1.3/foxeditor-agent-linux-arm64.tar.gz"
+      sha256 "9ba6a11f65a5e9da660dde05cc38c5502b7ef34bffde980f6c75b0acd62b11ac"
     end
   end
 
