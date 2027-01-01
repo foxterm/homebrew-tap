@@ -3,35 +3,56 @@
 class FoxeditorAgent < Formula
   desc "Local loopback companion for FoxEditor"
   homepage "https://github.com/foxterm/foxeditor-agent"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.0/foxeditor-agent-darwin-arm64.tar.gz"
-      sha256 "4bbe454d4447e3312f528e34e85b29f44ad793ba6daa7fa304ebaac42e5ebe15"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.1/foxeditor-agent-darwin-arm64.tar.gz"
+      sha256 "c7d221c94b35c1623ecfda6ec5fbe8245aa42aa1a1330e29b2d4603c271470a5"
     end
 
     on_intel do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.0/foxeditor-agent-darwin-amd64.tar.gz"
-      sha256 "4e4637329147cc686e4942ee64169dcf08724cf37c27663b11ed0ac561e16910"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.1/foxeditor-agent-darwin-amd64.tar.gz"
+      sha256 "3f421007739ea04f5f6501c1e6653f2a30544e7ab8175082d224848216ad4ee6"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.0/foxeditor-agent-linux-amd64.tar.gz"
-      sha256 "862938f07acb3a3f76c3281dd482e818c0251300094b7ba981cc24cacc884a39"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.1/foxeditor-agent-linux-amd64.tar.gz"
+      sha256 "f9eb26bbbcce7b86eb88c656bb6edad43b0029e2646e59c99823da34d648b721"
     end
 
     on_arm do
-      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.0/foxeditor-agent-linux-arm64.tar.gz"
-      sha256 "bb7f99e5fa47d5be0bf2b9c68ff061dad41fb2ec74e3b783278ef7522533672d"
+      url "https://github.com/foxterm/foxeditor-agent/releases/download/v0.3.1/foxeditor-agent-linux-arm64.tar.gz"
+      sha256 "ba51804b37227a0f3f54a79a01d5570ad6412224dbb518a632bc5021f2583ae1"
     end
   end
 
   def install
     bin.install "foxeditor-agent"
+  end
+
+  def caveats
+    stale = false
+    plist = File.join(Dir.home, "Library/LaunchAgents/app.foxterm.foxeditor.agent.plist")
+    if File.file?(plist) && File.readable?(plist)
+      contents = File.read(plist)
+      stale ||= contents.include?("/Cellar/foxeditor-agent/") || !contents.include?("--auto-restart")
+    end
+    unit = "/etc/systemd/system/foxeditor-agent.service"
+    if File.file?(unit) && File.readable?(unit)
+      contents = File.read(unit)
+      stale ||= contents.include?("/Cellar/foxeditor-agent/") || !contents.include?("--auto-restart")
+    end
+    return unless stale
+
+    <<~EOS
+      The background service was installed by an older version. Refresh it once
+      so future upgrades restart the agent automatically:
+        foxeditor-agent service install
+    EOS
   end
 
   test do
