@@ -17,20 +17,20 @@ jobs:
       - name: Copy formula from the latest release
         env:
           GH_TOKEN: ${{ github.token }}
-          UPSTREAM: foxterm/foxeditor-agent
+          UPSTREAM: foxterm/foxeditor
         run: |
           if ! tag="$(gh api "repos/${UPSTREAM}/releases/latest" --jq .tag_name)"; then
             echo "No published release for ${UPSTREAM}; skipping."
             exit 0
           fi
           mkdir -p Formula
-          gh release download "$tag" -R "$UPSTREAM" -p foxeditor-agent.rb -D Formula --clobber
-          git add Formula/foxeditor-agent.rb
+          gh release download "$tag" -R "$UPSTREAM" -p foxeditor.rb -D Formula --clobber
+          git add Formula/foxeditor.rb
           if git diff --cached --quiet; then
             echo "Formula is already current for ${tag}."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "foxeditor-agent ${tag#v}"
+          git commit -m "foxeditor ${tag#v}"
           git push
