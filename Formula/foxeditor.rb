@@ -3,30 +3,30 @@
 class Foxeditor < Formula
   desc "Local loopback companion for FoxEditor"
   homepage "https://github.com/foxterm/foxeditor"
-  version "0.1.2"
+  version "0.1.3"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.2/foxeditor-darwin-arm64.tar.gz"
-      sha256 "a25d06ad89d6f1dcaa00d2a22d24a193d46e3330c7b338642e994739c150a0d9"
+      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.3/foxeditor-darwin-arm64.tar.gz"
+      sha256 "6429c56eb534bbb1d36a101b945d6ef937fa6e7a0ae24d1d91e6d18517d574f5"
     end
 
     on_intel do
-      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.2/foxeditor-darwin-amd64.tar.gz"
-      sha256 "6ee6d122b6b7c01d6c4ca2e918bb2566f53c95d8e588ced0c5d99c3afd0f6c7c"
+      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.3/foxeditor-darwin-amd64.tar.gz"
+      sha256 "01fc174accd4ed8c802bb50b9100a29dd3c31a832907062a324b071896ebaa78"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.2/foxeditor-linux-amd64.tar.gz"
-      sha256 "87df14c496b2c3c1b20b101d796116f5def30ab8de8805f36b8d895b988eaca2"
+      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.3/foxeditor-linux-amd64.tar.gz"
+      sha256 "db035feefbc49d23a06379b07867163bd5a3a8d04f1e6ef3499fc09cac9ee6bc"
     end
 
     on_arm do
-      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.2/foxeditor-linux-arm64.tar.gz"
-      sha256 "8e5fd8bdb30e583c45f78ed1c1f1eedf3a07926251c27c0e0cf7302412f3caf7"
+      url "https://github.com/foxterm/foxeditor/releases/download/v0.1.3/foxeditor-linux-arm64.tar.gz"
+      sha256 "723bed4072d2656455b3bc10bff04807ff78872ad03c5edbaa4da0170f289c0b"
     end
   end
 
